@@ -1,0 +1,111 @@
+basePath: /api/v1
+definitions:
+  model.ResponseCreate:
+    properties:
+      id:
+        example: a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11
+        type: string
+      status:
+        example: created
+        type: string
+    type: object
+  model.ResponseError:
+    properties:
+      error:
+        example: invalid input body
+        type: string
+    type: object
+  model.Subscription:
+    properties:
+      end_date:
+        example: "2024-12-31T00:00:00Z"
+        type: string
+      price:
+        example: 1250
+        type: integer
+      service_name:
+        example: Netflix
+        type: string
+      start_date:
+        example: "2024-01-01T00:00:00Z"
+        type: string
+      user_id:
+        example: a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11
+        type: string
+    type: object
+host: localhost:8080
+info:
+  contact: {}
+  description: API Server for Subscription Management Application
+  title: Subscription API
+  version: "1.0"
+paths:
+  /subscriptions/create:
+    post:
+      consumes:
+      - application/json
+      description: Create a new subscription for a user
+      parameters:
+      - description: Subscription info
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/model.Subscription'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.ResponseCreate'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/model.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.ResponseError'
+      summary: Create a new subscription
+      tags:
+      - subscriptions
+  /subscriptions/total:
+    get:
+      consumes:
+      - application/json
+      description: Calculate total spent money for a user by period and service
+      parameters:
+      - default: a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11
+        description: User ID
+        in: query
+        name: user_id
+        required: true
+        type: string
+      - default: Netflix
+        description: Service Name
+        in: query
+        name: service_name
+        type: string
+      - default: "2024-01-01T00:00:00Z"
+        description: Start Date
+        in: query
+        name: start_date
+        type: string
+      - default: "2024-12-31T00:00:00Z"
+        description: End Date
+        in: query
+        name: end_date
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Get total subscription sum
+      tags:
+      - subscriptions
+swagger: "2.0"
